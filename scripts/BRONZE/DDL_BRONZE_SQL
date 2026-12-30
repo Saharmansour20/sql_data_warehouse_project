@@ -1,56 +1,81 @@
-create or alter procedure bronze.load_bronze as
-begin
-BULK INSERT bronze.crm_cust_info
-from 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_crm\cust_info.csv'
-with (
-firstrow= 2, 
-fieldterminator = ',',
-tablock
-);  
 
+-- CRM TABLES
+
+IF OBJECT_ID('bronze.crm_cust_info', 'U') IS NOT NULL
+    DROP TABLE bronze.crm_cust_info;
+GO
+
+BULK INSERT bronze.crm_cust_info
+FROM 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_crm\cust_info.csv'
+WITH (
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    TABLOCK
+);
+
+
+IF OBJECT_ID('bronze.crm_prd_info', 'U') IS NOT NULL
+    DROP TABLE bronze.crm_prd_info;
+GO
 
 BULK INSERT bronze.crm_prd_info
-from 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_crm\prd_info.csv'
-with (
-firstrow= 2, 
-fieldterminator = ',',
-tablock
-); 
+FROM 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_crm\prd_info.csv'
+WITH (
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    TABLOCK
+);
+
+
+IF OBJECT_ID('bronze.crm_sales_details', 'U') IS NOT NULL
+    DROP TABLE bronze.crm_sales_details;
+GO
 
 BULK INSERT bronze.crm_sales_details
-from 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_crm\sales_details.csv'
-with (
-firstrow= 2, 
-fieldterminator = ',',
-tablock
-); 
-
-bulk insert bronze.erp_CUST_AZ12
-from  'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_erp\CUST_AZ12.csv'
-with(
-firstrow= 2 ,
-fieldterminator = ',',
-tablock
+FROM 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_crm\sales_details.csv'
+WITH (
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    TABLOCK
 );
 
 
-bulk insert bronze.erp_PX_CAT_G1V2
-from 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_erp\PX_CAT_G1V2.csv'
-with(
-firstrow= 2 , 
-fieldterminator= ',',
-tablock
+-- ERP TABLES
+
+IF OBJECT_ID('bronze.erp_CUST_AZ12', 'U') IS NOT NULL
+    DROP TABLE bronze.erp_CUST_AZ12;
+GO
+
+BULK INSERT bronze.erp_CUST_AZ12
+FROM 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_erp\CUST_AZ12.csv'
+WITH (
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    TABLOCK
 );
 
 
+IF OBJECT_ID('bronze.erp_PX_CAT_G1V2', 'U') IS NOT NULL
+    DROP TABLE bronze.erp_PX_CAT_G1V2;
+GO
 
-bulk insert bronze.erp_LOC_A101
-from 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_erp\LOC_A101.csv'
-with ( 
-firstrow = 2 , 
-fieldterminator = ',',
-tablock 
+BULK INSERT bronze.erp_PX_CAT_G1V2
+FROM 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_erp\PX_CAT_G1V2.csv'
+WITH (
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    TABLOCK
 );
 
-end
 
+IF OBJECT_ID('bronze.erp_LOC_A101', 'U') IS NOT NULL
+    DROP TABLE bronze.erp_LOC_A101;
+GO
+
+BULK INSERT bronze.erp_LOC_A101
+FROM 'C:\Users\Pc World\Downloads\sql-data-warehouse-project-main\sql-data-warehouse-project-main\01_datasets\source_erp\LOC_A101.csv'
+WITH (
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    TABLOCK
+);
